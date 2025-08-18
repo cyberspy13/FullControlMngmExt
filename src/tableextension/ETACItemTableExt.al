@@ -1,7 +1,6 @@
 tableextension 50201 ETACItemTableExt extends Item
 {
     trigger OnBeforeInsert()
-
     begin
         Grec_MngmTableRec.Reset();
         Grec_MngmTableRec.SetRange("User ID", UserId());
@@ -19,7 +18,7 @@ tableextension 50201 ETACItemTableExt extends Item
         if Grec_MngmTableRec.FindSet() then begin
             repeat
                 if Grec_MngmTableRec."Select All" then
-                    Gcdu_AllCustomerDeleteCodeunit.AllVendorDelete(UserId());
+                    Gcdu_AllCustomerDeleteCodeunit.AllItemDelete(UserId());
             until Grec_MngmTableRec.Next() = 0;
         end else
             Grec_MngmTableRec.SetRange("User ID", UserId());

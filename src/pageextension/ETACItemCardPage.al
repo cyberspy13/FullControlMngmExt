@@ -6,7 +6,7 @@ pageextension 50202 ETACItemCardPage extends "Item Card"
         if Grec_ETACControlMngm.FindFirst() then begin
             repeat
                 if Grec_ETACControlMngm."Select All" then begin
-                    Gcdu_ETACPermissionCodeUnit.AllItemDelete(UserId);
+                    Gcdu_ETACPermissionCodeUnit.ETACAllItemssBlock(UserId);
                     if Grec_ETACControlMngm."Edit Record" then
                         CurrPage.Editable(false);
                 end;

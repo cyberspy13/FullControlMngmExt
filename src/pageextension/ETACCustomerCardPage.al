@@ -6,7 +6,7 @@ pageextension 50200 ETACCustomerCardPage extends "Customer Card"
         if Grec_ETACSelectedCustomersTable.FindSet() then begin
             repeat
                 if Grec_ETACSelectedCustomersTable."Select All" then begin
-                    Gcdu_ETACPermissionCodeUnit.SwitchToSelectAllViewEdit(UserId(), Rec);
+                    Gcdu_ETACPermissionCodeUnit.ETACAllCustomsBlock(UserId(), Rec);
                     if Grec_ETACSelectedCustomersTable."Edit Record" then
                         CurrPage.Editable(false);
                 end;
