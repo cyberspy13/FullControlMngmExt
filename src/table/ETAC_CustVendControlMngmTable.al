@@ -123,6 +123,10 @@ table 50200 ETAC_CustVendControlMngmTable
         {
             Clustered = true;
         }
+        key(FK; "Source Table", "Source No.")
+        {
+            Clustered = false;
+        }
     }
     trigger OnInsert()
     begin
