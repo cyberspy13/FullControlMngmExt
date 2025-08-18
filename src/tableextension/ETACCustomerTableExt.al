@@ -14,7 +14,6 @@ tableextension 50200 ETACCustomerTableExt extends Customer
 
     trigger OnBeforeDelete()
     begin
-        Grec_MngmTableRec.Reset();
         Grec_MngmTableRec.SetRange("User ID", UserId());
         if Grec_MngmTableRec.FindSet() then begin
             repeat
@@ -22,7 +21,8 @@ tableextension 50200 ETACCustomerTableExt extends Customer
                     Gcdu_AllCustomerDeleteCodeunit.AllCustomerDelete(UserId());
             until Grec_MngmTableRec.Next() = 0;
         end else
-            Grec_MngmTableRec.SetRange("Source No.", Rec."No.");
+            Grec_MngmTableRec.SetRange("User ID", UserId());
+        Grec_MngmTableRec.SetRange("Source No.", Rec."No.");
         If Grec_MngmTableRec.FindSet() then
             repeat
                 if Grec_MngmTableRec."Delete Record" then

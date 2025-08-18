@@ -99,11 +99,21 @@ table 50200 ETAC_CustVendControlMngmTable
         {
             DataClassification = ToBeClassified;
             Caption = 'View Record';
+            trigger OnValidate()
+            begin
+                if "Edit Record" then
+                    "Edit Record" := false;
+            end;
         }
         field(12; "Edit Record"; Boolean)
         {
             DataClassification = ToBeClassified;
             Caption = 'Edit Record';
+            trigger OnValidate()
+            begin
+                if "View Record" then
+                    "View Record" := false;
+            end;
         }
         field(13; "Delete Record"; Boolean)
         {

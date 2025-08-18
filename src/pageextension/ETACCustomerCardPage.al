@@ -2,31 +2,29 @@ pageextension 50200 ETACCustomerCardPage extends "Customer Card"
 {
     trigger OnOpenPage()
     begin
-        Lrec_ETACSelectedCustomersTable.SetRange("User ID", UserId());
-        if Lrec_ETACSelectedCustomersTable.FindSet() then begin
+        Grec_ETACSelectedCustomersTable.SetRange("User ID", UserId());
+        if Grec_ETACSelectedCustomersTable.FindSet() then begin
             repeat
-                if Lrec_ETACSelectedCustomersTable."Select All" then begin
-                    Lcdu_ETACPermissionCodeUnit.SwitchToSelectAllViewEdit(UserId(), Rec);
-                    if Lrec_ETACSelectedCustomersTable."Edit Record" then
+                if Grec_ETACSelectedCustomersTable."Select All" then begin
+                    Gcdu_ETACPermissionCodeUnit.SwitchToSelectAllViewEdit(UserId(), Rec);
+                    if Grec_ETACSelectedCustomersTable."Edit Record" then
                         CurrPage.Editable(false);
                 end;
-            until Lrec_ETACSelectedCustomersTable.Next() = 0;
+            until Grec_ETACSelectedCustomersTable.Next() = 0;
         end else
-            Lrec_ETACSelectedCustomersTable.Reset();
-        Lrec_ETACSelectedCustomersTable.SetRange("User ID", UserId());
-        Lrec_ETACSelectedCustomersTable.SetRange("Source No.", Rec."No.");
+            Grec_ETACSelectedCustomersTable.Reset();
+        Grec_ETACSelectedCustomersTable.SetRange("User ID", UserId());
+        Grec_ETACSelectedCustomersTable.SetRange("Source No.", Rec."No.");
 
-        if Lrec_ETACSelectedCustomersTable.FindFirst() then
-            if Lrec_ETACSelectedCustomersTable."View Record" then
+        if Grec_ETACSelectedCustomersTable.FindFirst() then
+            if Grec_ETACSelectedCustomersTable."View Record" then
                 Error('Current user cannot open the Customer Card page. Please review Control Management Page');
 
-        if Lrec_ETACSelectedCustomersTable."Edit Record" then
+        if Grec_ETACSelectedCustomersTable."Edit Record" then
             CurrPage.Editable(false);
-
-
     end;
 
     var
-        Lrec_ETACSelectedCustomersTable: Record ETAC_CustVendControlMngmTable;
-        Lcdu_ETACPermissionCodeUnit: Codeunit ETACPermissionCodeUnit;
+        Grec_ETACSelectedCustomersTable: Record ETAC_CustVendControlMngmTable;
+        Gcdu_ETACPermissionCodeUnit: Codeunit ETACPermissionCodeUnit;
 }
