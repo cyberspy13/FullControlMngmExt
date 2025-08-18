@@ -2,15 +2,14 @@ tableextension 50204 ETACChartOfAccExt extends "G/L Account"
 {
 
     trigger OnBeforeInsert()
-
     begin
-        Grec_MngmTableRec.Reset();
         Grec_MngmTableRec.SetRange("User ID", UserId());
         Grec_MngmTableRec.SetRange("Source Table", Grec_MngmTableRec."Source Table"::"G/L Account");
         If Grec_MngmTableRec.FindSet() then
             repeat
-                if Grec_MngmTableRec."Insert Record" then
-                    Error('Current user cannot insert a record on Chart of Accounts page. Please review Control Management Page');
+                if Grec_MngmTableRec."Insert Record" = true then
+                    Message('Current user cannot insert a record on Chart of Accounts page. Please review Control Management Page');
+                Error('Current user cannot insert a record on Chart of Accounts page. Please review Control Management Page');
             until Grec_MngmTableRec.Next() = 0;
     end;
 
