@@ -15,6 +15,7 @@ pageextension 50200 ETACCustomerCardPage extends "Customer Card"
             Grec_ETACSelectedCustomersTable.Reset();
         Grec_ETACSelectedCustomersTable.SetRange("User ID", UserId());
         Grec_ETACSelectedCustomersTable.SetRange("Source No.", Rec."No.");
+        Grec_ETACSelectedCustomersTable.SetRange("Source Table", Grec_ETACSelectedCustomersTable."Source Table"::customer);
 
         if Grec_ETACSelectedCustomersTable.FindFirst() then
             if Grec_ETACSelectedCustomersTable."View Record" then

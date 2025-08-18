@@ -6,6 +6,7 @@ tableextension 50202 ETACVendorTableExt extends Vendor
     begin
         Grec_MngmTableRec.Reset();
         Grec_MngmTableRec.SetRange("User ID", UserId());
+        Grec_MngmTableRec.SetRange("Source Table", Grec_MngmTableRec."Source Table"::Vendor);
         If Grec_MngmTableRec.FindSet() then
             repeat
                 if Grec_MngmTableRec."Insert Record" then

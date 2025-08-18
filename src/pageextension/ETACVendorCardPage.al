@@ -14,6 +14,7 @@ pageextension 50201 ETACVendorCardPage extends "Vendor Card"
         end else
             Grec_ETACControlMngm.SetRange("User ID", UserId);
         Grec_ETACControlMngm.SetRange("Source No.", Rec."No.");
+        Grec_ETACControlMngm.SetRange("Source Table", Grec_ETACControlMngm."Source Table"::vendor);
         if Grec_ETACControlMngm.FindFirst() then
             if Grec_ETACControlMngm."View Record" = true then
                 Error('Current user cannot open the Vendor Card page. Please review Control Management Page');

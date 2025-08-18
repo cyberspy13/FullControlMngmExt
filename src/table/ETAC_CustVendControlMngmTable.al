@@ -124,6 +124,12 @@ table 50200 ETAC_CustVendControlMngmTable
         {
             DataClassification = ToBeClassified;
             Caption = 'Insert Record';
+            trigger OnValidate()
+            begin
+                if (Rec."Insert Record" = true) and (Rec."Source No." <> '') then
+                    Rec."Source No." := '';
+                Rec."Source Name" := '';
+            end;
         }
     }
 
